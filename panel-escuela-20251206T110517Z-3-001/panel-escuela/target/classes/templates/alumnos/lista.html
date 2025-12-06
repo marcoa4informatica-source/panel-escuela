@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/resources :: head}"></th:block>
+  <title>Alumnos</title>
+</head>
+<body>
+  <div th:replace="~{fragments/menu :: menu}"></div>
+
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center">
+      <h1>Alumnos</h1>
+      <a class="btn btn-success" href="/alumnos/nuevo">Nuevo</a>
+    </div>
+
+    <table class="table table-striped mt-3">
+      <thead>
+      <tr>
+        <th>ID</th><th>Nombre</th><th>Email</th><th>Profesor</th><th>Acciones</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="a : ${pagina.content}">
+        <td th:text="${a.id}">1</td>
+        <td th:text="${a.nombre}">Nombre</td>
+        <td th:text="${a.email}">email@x.com</td>
+        <td th:text="${a.profesor != null ? a.profesor.nombre : '—'}">—</td>
+        <td class="d-flex gap-2">
+          <a class="btn btn-sm btn-primary" th:href="@{|/alumnos/editar/${a.id}|}">Editar</a>
+          <a class="btn btn-sm btn-danger" th:href="@{|/alumnos/eliminar/${a.id}|}" 
+             data-bs-toggle="modal" data-bs-target="#confirmModal"
+             th:attr="data-confirm-url=@{|/alumnos/eliminar/${a.id}|}">
+            Borrar
+          </a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+    <nav>
+      <ul class="pagination">
+        <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">
+          <a class="page-link" th:href="@{|/alumnos?page=${pagina.number-1}&size=${pagina.size}|}">Anterior</a>
+        </li>
+        <li class="page-item disabled">
+          <span class="page-link" th:text="${pagina.number+1} + ' / ' + ${pagina.totalPages}">1/1</span>
+        </li>
+        <li class="page-item" th:classappend="${pagina.last} ? 'disabled'">
+          <a class="page-link" th:href="@{|/alumnos?page=${pagina.number+1}&size=${pagina.size}|}">Siguiente</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div th:replace="~{fragments/modal_confirm :: modal_confirm}"></div>
+  <th:block th:replace="~{fragments/resources :: scripts}"></th:block>
+</body>
+</html>

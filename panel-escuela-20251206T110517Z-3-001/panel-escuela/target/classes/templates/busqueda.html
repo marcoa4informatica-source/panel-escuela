@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/resources :: head}"></th:block>
+  <title>Búsqueda avanzada</title>
+</head>
+<body>
+  <div th:replace="~{fragments/menu :: menu}"></div>
+
+  <div class="container">
+    <h1>Búsqueda avanzada</h1>
+
+    <form class="row g-3" th:action="@{/busqueda}" method="get">
+      <div class="col-md-4">
+        <label class="form-label">Nombre contiene</label>
+        <input class="form-control" name="nombre">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Email contiene</label>
+        <input class="form-control" name="email">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Departamento (exacto)</label>
+        <input class="form-control" name="departamento">
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary">Buscar</button>
+      </div>
+    </form>
+
+    <hr>
+    <h2 th:if="${resultados != null}">Resultados</h2>
+    <table class="table" th:if="${resultados != null}">
+      <thead><tr><th>Nombre</th><th>Email</th><th>Departamento</th></tr></thead>
+      <tbody>
+        <tr th:each="p : ${resultados}">
+          <td th:text="${p.nombre}">n</td>
+          <td th:text="${p.email}">e</td>
+          <td th:text="${p.departamento}">d</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <th:block th:replace="~{fragments/resources :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/resources :: head}"></th:block>
+  <title>Detalle Profesor</title>
+</head>
+<body>
+  <div th:replace="~{fragments/menu :: menu}"></div>
+
+  <div class="container">
+    <h1 th:text="${profesor.nombre}">Profesor</h1>
+    <p><b>Email:</b> <span th:text="${profesor.email}"></span></p>
+    <p><b>Departamento:</b> <span th:text="${profesor.departamento}"></span></p>
+
+    <hr>
+    <div class="d-flex justify-content-between align-items-center">
+      <h2>Alumnos</h2>
+      <a class="btn btn-success" href="/alumnos/nuevo">Nuevo alumno (general)</a>
+    </div>
+
+    <table class="table table-hover">
+      <thead><tr><th>Nombre</th><th>Email</th><th>Nota</th><th>Acciones</th></tr></thead>
+      <tbody>
+        <tr th:each="a : ${alumnos}">
+          <td th:text="${a.nombre}">Nombre</td>
+          <td th:text="${a.email}">Email</td>
+          <td th:text="${a.notaMedia}">0</td>
+          <td>
+            <a class="btn btn-sm btn-primary" th:href="@{|/alumnos/editar/${a.id}|}">Editar</a>
+            <a class="btn btn-sm btn-danger" href="#" th:onclick="'confirmDelete(\'/alumnos/eliminar/'+${a.id}+'\')'">Borrar</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Añadir nuevo alumno (rápido)</h3>
+    <form th:action="@{|/profesores/${profesor.id}/alumnos/crear|}" th:object="${nuevoAlumno}" method="post" class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Nombre</label>
+        <input class="form-control" th:field="*{nombre}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Email</label>
+        <input class="form-control" th:field="*{email}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Nota media</label>
+        <input class="form-control" type="number" step="0.1" th:field="*{notaMedia}">
+      </div>
+      <div class="col-12">
+        <button class="btn btn-success">Añadir</button>
+      </div>
+    </form>
+  </div>
+
+  <div th:replace="~{fragments/modal_confirm :: modal_confirm}"></div>
+  <th:block th:replace="~{fragments/resources :: scripts}"></th:block>
+</body>
+</html>

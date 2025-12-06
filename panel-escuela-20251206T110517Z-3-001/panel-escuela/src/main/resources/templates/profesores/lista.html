@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/resources :: head}"></th:block>
+  <title>Profesores</title>
+</head>
+<body>
+  <div th:replace="~{fragments/menu :: menu}"></div>
+
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center">
+      <h1>Profesores</h1>
+      <div>
+        <a class="btn btn-success" href="/profesores/nuevo">Nuevo</a>
+        <a class="btn btn-outline-primary" href="/profesores/export/csv">Exportar CSV</a>
+        <a class="btn btn-outline-danger" href="/profesores/export/pdf">Exportar PDF</a>
+      </div>
+    </div>
+
+    <table class="table table-striped mt-3">
+      <thead><tr><th>Nombre</th><th>Email</th><th>Departamento</th><th>Acciones</th></tr></thead>
+      <tbody>
+        <tr th:each="p : ${pagina.content}">
+          <td><a th:href="@{|/profesores/detalle/${p.id}|}" th:text="${p.nombre}">Nombre</a></td>
+          <td th:text="${p.email}">email</td>
+          <td th:text="${p.departamento}">dep</td>
+          <td>
+            <a class="btn btn-sm btn-primary" th:href="@{|/profesores/editar/${p.id}|}">Editar</a>
+            <a class="btn btn-sm btn-danger" href="#" th:onclick="'confirmDelete(\'/profesores/eliminar/'+${p.id}+'\')'">Borrar</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <nav th:if="${pagina.totalPages > 1}">
+      <ul class="pagination">
+        <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">
+          <a class="page-link" th:href="@{|/profesores?page=${pagina.number-1}&size=${pagina.size}|}">Anterior</a>
+        </li>
+        <li class="page-item disabled">
+          <span class="page-link" th:text="${pagina.number+1} + ' / ' + ${pagina.totalPages}">1/1</span>
+        </li>
+        <li class="page-item" th:classappend="${pagina.last} ? 'disabled'">
+          <a class="page-link" th:href="@{|/profesores?page=${pagina.number+1}&size=${pagina.size}|}">Siguiente</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div th:replace="~{fragments/modal_confirm :: modal_confirm}"></div>
+  <th:block th:replace="~{fragments/resources :: scripts}"></th:block>
+</body>
+</html>

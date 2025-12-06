@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/resources :: head}"></th:block>
+  <title>Búsqueda avanzada de Alumnos</title>
+</head>
+<body>
+  <div th:replace="~{fragments/menu :: menu}"></div>
+
+  <div class="container">
+    <h1>Búsqueda avanzada</h1>
+
+    <form class="row g-3" th:action="@{/busqueda/alumnos}" method="get">
+      <div class="col-md-4">
+        <label class="form-label">Profesor</label>
+        <select class="form-select" name="profesorId">
+          <option th:value="${null}">— Cualquiera —</option>
+          <option th:each="p : ${profesores}" th:value="${p.id}" th:text="${p.nombre}"></option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Desde (fecha alta)</label>
+        <input class="form-control" type="date" name="desde" th:value="${desde}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Hasta (fecha alta)</label>
+        <input class="form-control" type="date" name="hasta" th:value="${hasta}">
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary">Buscar</button>
+      </div>
+    </form>
+
+    <hr>
+    <div th:if="${pagina != null}">
+      <h2>Resultados</h2>
+      <table class="table table-striped mt-3">
+        <thead><tr><th>Nombre</th><th>Email</th><th>Profesor</th><th>Nota</th><th>Acciones</th></tr></thead>
+        <tbody>
+          <tr th:each="a : ${pagina.content}">
+            <td th:text="${a.nombre}">Nombre</td>
+            <td th:text="${a.email}">Email</td>
+            <td th:text="${a.profesor != null ? a.profesor.nombre : '—'}">Profesor</td>
+            <td th:text="${a.notaMedia}">0</td>
+            <td>
+              <a class="btn btn-sm btn-primary" th:href="@{|/alumnos/editar/${a.id}|}">Editar</a>
+              <a class="btn btn-sm btn-danger" href="#" th:onclick="'confirmDelete(\'/alumnos/eliminar/'+${a.id}+'\')'">Borrar</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div th:replace="~{fragments/modal_confirm :: modal_confirm}"></div>
+  <th:block th:replace="~{fragments/resources :: scripts}"></th:block>
+</body>
+</html>
